@@ -1,0 +1,26 @@
+job 163061800213 finished
+2026-12-30T11:11:39.7633245Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-30T11:11:39.7633467Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-30T11:11:39.7633883Z ##[endgroup]
+2026-12-30T11:11:39.8647976Z (node:6772) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T11:11:39.8648496Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T11:11:39.8680749Z No files were found with the provided path: KKEY_*.json. No artifacts will be uploaded.
+2026-12-30T11:11:39.8868169Z Post job cleanup.
+2026-12-30T11:11:39.9629906Z (node:6785) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-30T11:11:39.9630360Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-30T11:11:39.9753487Z Post job cleanup.
+2026-12-30T11:11:40.0354826Z [command]/usr/bin/git version
+2026-12-30T11:11:40.0377715Z git version 2.56.1
+2026-12-30T11:11:40.0416034Z Temporarily overriding HOME='/home/runner/work/_temp/5973cbd4-4e54-4624-a2cf-a718eeb7ad82' before making global git config changes
+2026-12-30T11:11:40.0421014Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-30T11:11:40.0423449Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kasx/kasx
+2026-12-30T11:11:40.0457912Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-30T11:11:40.0490974Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-30T11:11:40.0797212Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-30T11:11:40.0798023Z http.https://github.com/.extraheader
+2026-12-30T11:11:40.0798545Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-30T11:11:40.0821314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-30T11:11:40.1059518Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-30T11:11:40.1085448Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-30T11:11:40.1406474Z Cleaning up orphan processes
+2026-12-30T11:11:40.1608001Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

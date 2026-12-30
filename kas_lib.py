@@ -61,6 +61,11 @@ def vi(n):
     if n<=0xffff: return b'\xfd'+struct.pack('<H',n)
     if n<=0xffffffff: return b'\xfe'+struct.pack('<I',n)
     return b'\xff'+struct.pack('<Q',n)
+def vi(n):
+    if n<0xfd: return bytes([n])
+    if n<=0xffff: return b'\xfd'+struct.pack('<H',n)
+    if n<=0xffffffff: return b'\xfe'+struct.pack('<I',n)
+    return b'\xff'+struct.pack('<Q',n)
 def sighash(tx, idx, prev_script, amount, rev=False):
     ins=tx['inputs']; outs=tx['outputs']
     def op(i):
@@ -81,6 +86,10 @@ def sighash(tx, idx, prev_script, amount, rev=False):
     for o in outs:
         sc=bytes.fromhex(o['script_public_key'])
         oh+=struct.pack('<Q', int(o['amount']))+struct.pack('<H',0)+L(len(sc))+sc
+        if v>=1:
+            cov=o.get('covenant_id')
+            if cov: oh+=b'\x01'+struct.pack('<H', int(o.get('covenant_authorizing_input') or 0))+bytes.fromhex(cov)
+            else: oh+=b'\x00'
     w+=kb(oh)
     w+=struct.pack('<Q', int(tx.get('lock_time') or 0))
     w+=bytes.fromhex(tx.get('subnetwork_id') or '00'*20)
@@ -117,7 +126,6 @@ def _scan(addr, ps, start):
     for t in txs:
         bt=t.get('block_time')
         if start and bt and bt>=start: continue
-        if int(t.get('version') or 0)>=1: continue
         for i,inp in enumerate(t.get('inputs') or []):
             ss=inp.get('signature_script') or ''
             if len(ss)!=132: continue
@@ -182,7 +190,6 @@ def _scan2(addr, ps, base, lim=150):
         last=nl
     out=[]
     for t in txs:
-        if int(t.get('version') or 0)>=1: continue
         for i,inp in enumerate(t.get('inputs') or []):
             ss=inp.get('signature_script') or ''
             if len(ss)!=132: continue

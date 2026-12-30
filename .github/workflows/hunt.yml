@@ -1,5 +1,6 @@
 name: hunt
-on: workflow_dispatch
+on:
+  workflow_dispatch:
 jobs:
   s:
     runs-on: ubuntu-latest

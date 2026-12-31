@@ -1,6 +1,5 @@
 import os
 import sys, sqlite3
-from kaspy.kaspa_clients import RPCClient
 import kas_lib as K
 HOST="31.40.198.105"; PORT=16110
 db=sqlite3.connect('kaspa_sigs.db')
@@ -27,16 +26,16 @@ def fetch_tx(tid):
                 db.execute("INSERT OR REPLACE INTO map VALUES(?,?)",(spk[2:66],ad))
     return True
 
-c=RPCClient(); c.connect(HOST,PORT)
+os.environ['BASE_URL']='https://api.kaspa.org'
 if len(sys.argv)>1 and sys.argv[1]: h=sys.argv[1]
 else:
-    h=c.request("getBlockDagInfoRequest",{})['getBlockDagInfoResponse']['tipHashes'][0]
+    h=K.kas('/info/blockdag')['tipHashes'][0]
 LIM=int(sys.argv[2]) if len(sys.argv)>2 else 2000
 pairs=0; outs=0
 for n in range(LIM):
-    try: resp=c.request("getBlockRequest",{"hash":h,"includeTransactions":True})
+    try: resp=K.kas(f"/blocks/{h}?includeTransactions=true")
     except Exception as e: print('err',repr(e)[:80],flush=True); break
-    blk=resp.get('getBlockResponse',{}).get('block')
+    blk=resp.get('block') or resp
     if not blk: print('no block',repr(resp)[:120],flush=True); break
     for tx in blk.get('transactions') or []:
         tid=(tx.get('verboseData') or {}).get('transactionId')

@@ -5,7 +5,7 @@ import kas_lib as K
 K.B2=1<<252
 j=int(sys.argv[1]); STEP=5
 import glob
-fs=sorted(glob.glob('shards/*.txt'), key=lambda q:int(os.path.basename(q)[:-4]))
+fs=sorted([q for q in glob.glob('shards/*') if os.path.isfile(q)], key=lambda q:int(os.path.basename(q).split('.')[0]))
 addrs=[]
 for i,f in enumerate(fs):
     if i%STEP!=j: continue

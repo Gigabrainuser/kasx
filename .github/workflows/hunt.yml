@@ -24,28 +24,3 @@ jobs:
           name: keys-${{ matrix.shard }}
           path: KKEY_*.json
           if-no-files-found: ignore
-  harvest:
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -q kaspy
-      - run: python -u blk_collect.py "" 3000 > harvest.log 2>&1 || true
-        env:
-          NOW_KEY: ${{ secrets.NOW_KEY }}
-      - run: tail -60 harvest.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: harvestlog
-          path: harvest.log
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: sigdb
-          path: kaspa_sigs.db
-          if-no-files-found: ignore

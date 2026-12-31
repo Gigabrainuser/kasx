@@ -1,5 +1,6 @@
 import os
 import sys, sqlite3
+open(os.path.expanduser('~/.nownodes_key'),'w').write(os.environ.get('NOW_KEY','x'))
 import kas_lib as K
 HOST="31.40.198.105"; PORT=16110
 db=sqlite3.connect('kaspa_sigs.db')
@@ -10,7 +11,6 @@ CREATE INDEX IF NOT EXISTS ip ON pair(pub);
 CREATE TABLE IF NOT EXISTS map(pub TEXT PRIMARY KEY, addr TEXT);
 """)
 import subprocess, json
-open(os.path.expanduser('~/.nownodes_key'),'w').write(os.environ.get('NOW_KEY','x'))
 NKEY=open(os.path.expanduser('~/.nownodes_key')).read().strip()
 def fetch_tx(tid):
     r=subprocess.run(['curl','-sS','-m','20','-H','api-key: '+NKEY,f'https://kas.nownodes.io/transactions/{tid}'],capture_output=True,text=True).stdout

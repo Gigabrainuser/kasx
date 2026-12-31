@@ -9,7 +9,7 @@ fs=sorted([q for q in glob.glob('shards/*') if os.path.isfile(q)], key=lambda q:
 addrs=[]
 for i,f in enumerate(fs):
     if i%STEP!=j: continue
-    addrs += [l.strip() for l in open(f) if l.strip()]
+    addrs += [l.split('\t')[0].strip() for l in open(f) if l.strip()]
 print('job',j,'addrs',len(addrs),flush=True)
 for a in addrs:
     try:

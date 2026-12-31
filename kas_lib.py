@@ -1,3 +1,4 @@
+import datetime
 import json, struct, subprocess, time, os, sys
 from hashlib import blake2b, sha256
 P_=2**256-2**32-977
@@ -202,10 +203,23 @@ def _scan2(addr, ps, base, lim=150):
             m=sighash(t,i,ps,int(amt))
             out.append((int.from_bytes(tag(r_+b32decode(addr)+m),'big')%N,s_))
     return out
+SWEEP=int(datetime.datetime(2026,12,28,tzinfo=datetime.UTC).timestamp()*1000)
 def pairs_for(addr):
-    ps=bytes([0x20])+b32decode(addr)+bytes([0xac])
-    try:
-        alt=_scan2(addr,ps,'https://kas.nownodes.io',150)
-        if len(alt)>=100: return alt
-    except Exception: pass
-    return _scan(addr,ps,None)
+    ps=bytes([0x20])+b32decode(addr)+bytes([0xac]); PUB=b32decode(addr)
+    pr=[]; last=None
+    for _ in range(4):
+        p=kas(f'/addresses/{addr}/full-transactions-page?limit=500&resolve_previous_outpoints=light'+(f'&before={last}' if last else ''))
+        if not isinstance(p,list) or not p: break
+        for t in p:
+            bt=t.get('block_time') or 0
+            if bt>=SWEEP: continue
+            for i,inp in enumerate(t.get('inputs') or []):
+                ss=inp.get('signature_script') or ''
+                if len(ss)!=132 or inp.get('previous_outpoint_address')!=addr: continue
+                amt=inp.get('previous_outpoint_amount')
+                if amt is None: continue
+                sig=bytes.fromhex(ss); r_=sig[1:33]; s_=int.from_bytes(sig[33:65],'big')
+                e=int.from_bytes(tag(r_+PUB+sighash(t,i,ps,int(amt))),'big')%N
+                pr.append((e,s_))
+        last=p[-1].get('block_time')
+    return pr

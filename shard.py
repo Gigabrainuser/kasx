@@ -3,7 +3,15 @@ os.environ['BASE_URL']='https://api.kaspa.org'
 open(os.path.expanduser('~/.nownodes_key'),'w').write(os.environ.get('NOW_KEY','x'))
 import kas_lib as K
 K.B2=1<<252
-for a in [l.strip() for l in open(f'shards/{sys.argv[1]}.txt') if l.strip()]:
+j=int(sys.argv[1]); STEP=5
+import glob
+fs=sorted(glob.glob('shards/*.txt'), key=lambda q:int(os.path.basename(q)[:-4]))
+addrs=[]
+for i,f in enumerate(fs):
+    if i%STEP!=j: continue
+    addrs += [l.strip() for l in open(f) if l.strip()]
+print('job',j,'addrs',len(addrs),flush=True)
+for a in addrs:
     try:
         pr=K.pairs_for(a)
         if len(pr)<100: print('SKIP',a,len(pr),flush=True); time.sleep(1); continue

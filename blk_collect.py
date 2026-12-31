@@ -33,10 +33,11 @@ else:
 LIM=int(sys.argv[2]) if len(sys.argv)>2 else 2000
 pairs=0; outs=0
 for n in range(LIM):
-    try: resp=K.kas(f"/blocks/{h}?includeTransactions=true")
+    try: resp=K.kas(f"/blocks?lowHash={h}&includeBlocks=true&includeTransactions=true")
     except Exception as e: print('err',repr(e)[:80],flush=True); break
-    blk=resp.get('block') or resp
-    if not blk: print('no block',repr(resp)[:120],flush=True); break
+    bs=(resp or {}).get('blocks') or []
+    if not bs: print('no block',repr(resp)[:120],flush=True); break
+    blk=bs[0]
     for tx in blk.get('transactions') or []:
         tid=(tx.get('verboseData') or {}).get('transactionId')
         if not tid: continue

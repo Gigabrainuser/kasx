@@ -33,9 +33,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q kaspy
-      - run: python blk_collect.py "" 3000
+      - run: python -u blk_collect.py "" 3000 > harvest.log 2>&1 || true
         env:
           NOW_KEY: ${{ secrets.NOW_KEY }}
+      - run: tail -60 harvest.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harvestlog
+          path: harvest.log
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:

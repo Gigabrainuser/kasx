@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS map(pub TEXT PRIMARY KEY, addr TEXT);
 import subprocess, json
 NKEY=open(os.path.expanduser('~/.nownodes_key')).read().strip()
 def fetch_tx(tid):
-    r=subprocess.run(['curl','-4','-sS','-m','20',f'https://api.kaspa.org/transactions/{tid}'],capture_output=True,text=True).stdout
+    r=subprocess.run(['curl','-4','-sS','-m','20','-H','api-key: '+NKEY,f'https://kas.nownodes.io/transactions/{tid}'],capture_output=True,text=True).stdout
     try: t=json.loads(r)
     except Exception: return False
     if not isinstance(t,dict): return False

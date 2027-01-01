@@ -1,6 +1,6 @@
 import os
 import sys, sqlite3
-open(os.path.expanduser('~/.nownodes_key'),'w').write(os.environ.get('NOW_KEY','x'))
+if os.environ.get('NOW_KEY'): open(os.path.expanduser('~/.nownodes_key'),'w').write(os.environ['NOW_KEY'])
 import kas_lib as K
 HOST="31.40.198.105"; PORT=16110
 db=sqlite3.connect('kaspa_sigs.db')

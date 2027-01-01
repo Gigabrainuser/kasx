@@ -3,7 +3,7 @@ os.environ['BASE_URL']='https://api.kaspa.org'
 open(os.path.expanduser('~/.nownodes_key'),'w').write(os.environ.get('NOW_KEY','x'))
 import kas_lib as K
 K.B2=1<<252
-j=int(sys.argv[1]); STEP=5
+j=int(sys.argv[1]); STEP=int(os.environ.get('STEP','5'))
 import glob
 fs=sorted([q for q in glob.glob('shards/*') if os.path.isfile(q)], key=lambda q:int(os.path.basename(q).split('.')[0]))
 addrs=[]

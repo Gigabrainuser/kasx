@@ -1,5 +1,5 @@
 import os
-import sys, sqlite3
+import sys, sqlite3, time
 if os.environ.get('NOW_KEY'): open(os.path.expanduser('~/.nownodes_key'),'w').write(os.environ['NOW_KEY'])
 import kas_lib as K
 HOST="31.40.198.105"; PORT=16110
@@ -26,17 +26,21 @@ def fetch_tx(tid):
                 db.execute("INSERT OR REPLACE INTO map VALUES(?,?)",(spk[2:66],ad))
     return True
 
-os.environ['BASE_URL']='https://api.kaspa.org'
+os.environ['BASE_URL']='https://kas.nownodes.io'
 if len(sys.argv)>1 and sys.argv[1]: h=sys.argv[1]
 else:
     h=K.kas('/info/blockdag')['tipHashes'][0]
 LIM=int(sys.argv[2]) if len(sys.argv)>2 else 2000
-pairs=0; outs=0
+pairs=0; outs=0; fails=0
 for n in range(LIM):
     try: resp=K.kas(f"/blocks?lowHash={h}&includeBlocks=true&includeTransactions=true")
     except Exception as e: print('err',repr(e)[:80],flush=True); break
     bs=(resp or {}).get('blocks') or []
-    if not bs: print('no block',repr(resp)[:120],flush=True); break
+    if not bs:
+        fails+=1
+        if fails>=8: print('no block',repr(resp)[:120],flush=True); break
+        time.sleep(3); continue
+    fails=0
     blk=bs[0]
     for tx in blk.get('transactions') or []:
         tid=(tx.get('verboseData') or {}).get('transactionId')

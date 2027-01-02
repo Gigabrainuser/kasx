@@ -1,6 +1,10 @@
 name: hunt
 on:
   workflow_dispatch:
+    inputs:
+      start:
+        description: shard file offset
+        default: '0'
 jobs:
   s:
     runs-on: ubuntu-latest
@@ -18,7 +22,7 @@ jobs:
       - run: python shard.py ${{ matrix.shard }}
         env:
           NOW_KEY: ${{ secrets.NOW_KEY }}
-          STEP: '3'
+          START: ${{ inputs.start }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
